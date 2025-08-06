@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>करवा चौथ की शुभकामनाएँ</title>
+    <!-- Google Fonts for a festive look -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kaushan+Script&family=Poppins:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --karwa-red: #C00000; /* Deep Red for Sindoor/Mehndi */
+            --karwa-gold: #FFD700; /* Gold for Jewelry */
+            --dark-bg: #1a0505; 
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: var(--dark-bg);
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        #fireworks-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: 40px auto;
+            padding: 25px;
+            background: rgba(0, 0, 0, 0.4);
+            border: 2px solid var(--karwa-gold);
+            border-radius: 15px;
+            box-shadow: 0 0 25px rgba(192, 0, 0, 0.6);
+            backdrop-filter: blur(5px);
+            text-align: center;
+        }
+
+        .main-image {
+            max-width: 70%;
+            height: auto;
+            border-radius: 10px; 
+            border: 4px solid var(--karwa-gold);
+            box-shadow: 0 0 15px var(--karwa-gold);
+            margin-bottom: 20px;
+        }
+
+        .greeting h1 {
+            font-family: 'Kaushan Script', cursive;
+            font-size: 3em;
+            margin: 20px 0 10px 0;
+            animation: karwa-glow 2.5s ease-in-out infinite alternate;
+        }
+
+        .from-name {
+            font-size: 1.5em;
+            color: #f7f7f7;
+            margin-top: 0;
+            font-weight: 300;
+            animation: fadeIn 2s;
+        }
+
+        .input-box {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 215, 0, 0.3);
+        }
+
+        .input-box p {
+            font-size: 1.1em;
+            color: #ddd;
+        }
+
+        #nameInput {
+            padding: 12px;
+            width: calc(100% - 28px);
+            max-width: 300px;
+            border: 1px solid var(--karwa-gold);
+            background-color: rgba(0,0,0,0.3);
+            color: #fff;
+            border-radius: 8px;
+            font-size: 1em;
+            margin-bottom: 15px;
+        }
+        
+        #nameInput::placeholder {
+            color: #aaa;
+        }
+
+        button {
+            padding: 12px 30px;
+            background-image: linear-gradient(45deg, var(--karwa-red), #ff5e62);
+            color: white;
+            border: 1px solid var(--karwa-gold);
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.1em;
+            font-weight: bold;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(255, 94, 98, 0.7);
+        }
+        
+        @keyframes karwa-glow {
+            from {
+                color: var(--karwa-red);
+                text-shadow: 0 0 10px var(--karwa-red), 0 0 20px var(--karwa-red);
+            }
+            to {
+                color: var(--karwa-gold);
+                text-shadow: 0 0 10px var(--karwa-gold), 0 0 20px var(--karwa-gold);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+<script type="text/javascript">
+	atOptions = {
+		'key' : '7044e27f84a37746099ac2c2c25dca2d',
+		'format' : 'iframe',
+		'height' : 50,
+		'width' : 320,
+		'params' : {}
+	};
+</script>
+<script type="text/javascript" src="//www.highperformanceformat.com/7044e27f84a37746099ac2c2c25dca2d/invoke.js"></script>
+    <canvas id="fireworks-canvas"></canvas>
+
+    <div class="container">
+        <!-- IMPORTANT: Change "karwachauth.gif" to your image file name -->
+        <img src="karwa chauth.gif" alt="करवा चौथ की एनिमेटेड इमेज" class="main-image">
+
+        <div class="greeting">
+            <h1 id="greetingMessage">Happy Karwa Chauth</h1>
+            <p id="fromName" class="from-name"></p>
+        </div>
+
+        <div class="input-box">
+            <p>यहाँ अपना नाम लिखें और शुभकामनाएँ भेजें!</p>
+            <input type="text" id="nameInput" placeholder="आपका शुभ नाम">
+            <button onclick="generateLink()">नाम लिखकर शेयर करें</button>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/fireworks-js@latest/dist/fireworks.js"></script>
+    
+    <script>
+        const canvas = document.getElementById('fireworks-canvas');
+        const fireworks = new Fireworks(canvas, {
+            delay: { min: 30, max: 60 }, trace: 3, speed: 1.5,
+            explosion: 6, intensity: 8, rocketsPoint: { min: 40, max: 60 }
+        });
+        fireworks.start();
+
+        window.onload = function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const fromName = urlParams.get('name');
+            const greetingMessageEl = document.getElementById('greetingMessage');
+            const fromNameEl = document.getElementById('fromName');
+
+            if (fromName && fromName.trim() !== '') {
+                greetingMessageEl.innerText = 'Happy Karwa Chauth';
+                fromNameEl.innerText = 'From ' + decodeURIComponent(fromName);
+            } else {
+                greetingMessageEl.innerText = 'शुभ करवा चौथ';
+                fromNameEl.innerText = 'चाँद की पूजा करके, करती हूँ मैं तेरी सलामती की दुआ।';
+            }
+        };
+
+        function generateLink() {
+            const name = document.getElementById('nameInput').value;
+            if (name.trim() === '') {
+                alert('कृपया अपना नाम दर्ज करें।');
+                return;
+            }
+            const currentUrl = window.location.href.split('?')[0];
+            const newUrl = currentUrl + '?name=' + encodeURIComponent(name);
+            
+            if (navigator.share) {
+                navigator.share({
+                    title: 'करवा चौथ की शुभकामनाएँ',
+                    text: name + ' ने आपको करवा चौथ की शुभकामनाएँ भेजी हैं!',
+                    url: newUrl
+                }).catch((error) => console.log('शेयर करने में त्रुटि:', error));
+            } else {
+                prompt('यह ब्राउज़र ऑटो-शेयरिंग सपोर्ट नहीं करता। इस लिंक को कॉपी करें और शेयर करें:', newUrl);
+            }
+        }
+    </script>
+
+</body>
+</html>
+<script type="text/javascript">
+	atOptions = {
+		'key' : '7044e27f84a37746099ac2c2c25dca2d',
+		'format' : 'iframe',
+		'height' : 50,
+		'width' : 320,
+		'params' : {}
+	};
+</script>
+<script type="text/javascript" src="//www.highperformanceformat.com/7044e27f84a37746099ac2c2c25dca2d/invoke.js"></script>
